@@ -658,9 +658,122 @@
     padding: 0 18px; font-weight: 600; font-size: 13px; cursor: pointer;
   }
   #ai-agent-send:disabled { opacity: 0.5; }
+
+  /* ---------- ADVANCED 3D & MOTION ---------- */
+  #ambient-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.72;
+  }
+  #cursor-glow {
+    position: fixed;
+    width: 320px;
+    height: 320px;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 99;
+    opacity: 0;
+    background: radial-gradient(circle, rgba(255, 94, 30, 0.09), transparent 68%);
+    transform: translate(-50%, -50%);
+    transition: opacity 0.25s ease;
+  }
+  nav {
+    background: rgba(9, 9, 11, 0.58);
+  }
+  .hero-main {
+    perspective: 1400px;
+  }
+  .hero-image-wrap {
+    transform: translateX(-50%) translateZ(20px);
+  }
+  .hero-img {
+    transform: translate3d(var(--image-x, 0), var(--image-y, 0), 0);
+    transition: transform 0.18s ease-out;
+  }
+  .hero-image-wrap::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: 2%;
+    width: 58%;
+    height: 12px;
+    border-radius: 50%;
+    background: rgba(255, 94, 30, 0.24);
+    filter: blur(14px);
+    transform: translateX(-50%);
+  }
+  .recruiter-stats {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+  .recruiter-stat {
+    min-width: 0;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: rgba(17, 17, 21, 0.72);
+    backdrop-filter: blur(12px);
+  }
+  .recruiter-stat strong {
+    display: block;
+    color: #fff;
+    font-size: 17px;
+    line-height: 1.2;
+  }
+  .recruiter-stat span {
+    color: var(--text-muted);
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+  }
+  .project-card {
+    transform-style: preserve-3d;
+    will-change: transform;
+  }
+  .project-card > * {
+    transform: translateZ(18px);
+  }
+  .project-card.hidden-project {
+    display: none;
+  }
+  .nav-link-active {
+    color: #fff !important;
+  }
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s cubic-bezier(.2,.75,.25,1);
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  @media (max-width: 980px) {
+    .hero-image-wrap { transform: none; }
+  }
+  @media (max-width: 520px) {
+    .recruiter-stats { grid-template-columns: 1fr; }
+    #cursor-glow { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+    }
+  }
 </style>
 </head>
 <body>
+
+<canvas id="ambient-canvas" aria-hidden="true"></canvas>
+<div id="cursor-glow" aria-hidden="true"></div>
 
 <!-- NAVBAR -->
 <nav>
@@ -712,6 +825,11 @@
       <p class="hero-desc">
         I’m a <strong>Backend &amp; AI Engineer</strong> crafting resilient microservices, intelligent multi-agent pipelines, and knowledge graph systems that turn complex data into clean, real-world utility.
       </p>
+      <div class="recruiter-stats" aria-label="Profile highlights">
+        <div class="recruiter-stat"><strong>8.87</strong><span>CGPA</span></div>
+        <div class="recruiter-stat"><strong>4+</strong><span>Projects</span></div>
+        <div class="recruiter-stat"><strong>2</strong><span>Certifications</span></div>
+      </div>
       <div class="hero-cta-group">
         <span class="hero-cta-label">Let's Build Something Meaningful Together</span>
         <a class="btn-pill btn-primary" href="#contact">
@@ -749,7 +867,7 @@
 
       <div class="projects-grid">
         <!-- Project 1 -->
-        <div class="project-card">
+        <div class="project-card reveal" data-category="AI &amp; Multi-Agent">
           <div class="project-num">PROJECT / 01</div>
           <h3 class="project-title">AI Customer Support Multi-Agent System</h3>
           <ul class="project-desc">
@@ -767,7 +885,7 @@
         </div>
 
         <!-- Project 2 -->
-        <div class="project-card">
+        <div class="project-card reveal" data-category="Backend &amp; Cloud">
           <div class="project-num">PROJECT / 02</div>
           <h3 class="project-title">Smart Attendance System with Face Recognition</h3>
           <ul class="project-desc">
@@ -785,7 +903,7 @@
         </div>
 
         <!-- Project 3 / Internship Project -->
-        <div class="project-card" style="grid-column: 1 / -1;">
+        <div class="project-card reveal" style="grid-column: 1 / -1;" data-category="Knowledge Graphs">
           <div class="project-num">PROJECT / 03 · TCS RESEARCH</div>
           <h3 class="project-title">2D CAD to 3D Point Cloud Graph Pipeline</h3>
           <ul class="project-desc">
@@ -803,7 +921,7 @@
         </div>
 
         <!-- Project 4 / RAG Pipeline (NEW) -->
-        <div class="project-card" style="grid-column: 1 / -1;">
+        <div class="project-card reveal" style="grid-column: 1 / -1;" data-category="AI &amp; Multi-Agent">
           <div class="project-num">PROJECT / 04</div>
           <h3 class="project-title">RAG Pipeline for PDF Question Answering</h3>
           <ul class="project-desc">
@@ -1004,6 +1122,117 @@
 </div>
 
 <script>
+(function(){
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const canvas = document.getElementById('ambient-canvas');
+  const ctx = canvas.getContext('2d');
+  const cursorGlow = document.getElementById('cursor-glow');
+  let pointerX = window.innerWidth / 2;
+  let pointerY = window.innerHeight / 2;
+  let particles = [];
+
+  function resizeCanvas(){
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = window.innerWidth * dpr;
+    canvas.height = window.innerHeight * dpr;
+    canvas.style.width = window.innerWidth + 'px';
+    canvas.style.height = window.innerHeight + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    particles = Array.from({length: Math.min(58, Math.floor(window.innerWidth / 24))}, () => ({
+      x: Math.random() * window.innerWidth,
+      y: Math.random() * window.innerHeight,
+      vx: (Math.random() - 0.5) * 0.12,
+      vy: (Math.random() - 0.5) * 0.12,
+      r: Math.random() * 1.4 + 0.35
+    }));
+  }
+
+  function drawParticles(){
+    ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+    for(const p of particles){
+      p.x += p.vx;
+      p.y += p.vy;
+      if(p.x < 0 || p.x > window.innerWidth) p.vx *= -1;
+      if(p.y < 0 || p.y > window.innerHeight) p.vy *= -1;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(255, 94, 30, 0.34)';
+      ctx.fill();
+    }
+    requestAnimationFrame(drawParticles);
+  }
+
+  if(!reduceMotion){
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+    drawParticles();
+  }
+
+  window.addEventListener('pointermove', (event) => {
+    pointerX = event.clientX;
+    pointerY = event.clientY;
+    cursorGlow.style.left = pointerX + 'px';
+    cursorGlow.style.top = pointerY + 'px';
+    cursorGlow.style.opacity = '1';
+
+    const heroImage = document.querySelector('.hero-img');
+    if(heroImage){
+      const x = (pointerX / window.innerWidth - 0.5) * 12;
+      const y = (pointerY / window.innerHeight - 0.5) * 8;
+      heroImage.style.setProperty('--image-x', x + 'px');
+      heroImage.style.setProperty('--image-y', y + 'px');
+    }
+  });
+
+  document.querySelectorAll('.project-card').forEach(card => {
+    card.addEventListener('pointermove', (event) => {
+      if(reduceMotion) return;
+      const rect = card.getBoundingClientRect();
+      const x = (event.clientX - rect.left) / rect.width - 0.5;
+      const y = (event.clientY - rect.top) / rect.height - 0.5;
+      card.style.transform = `translateY(-4px) rotateX(${y * -5}deg) rotateY(${x * 7}deg)`;
+    });
+    card.addEventListener('pointerleave', () => {
+      card.style.transform = '';
+    });
+  });
+
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        entry.target.classList.add('visible');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, {threshold: 0.12});
+  document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+  const filterButtons = document.querySelectorAll('.filter-pill');
+  const cards = document.querySelectorAll('.project-card');
+  filterButtons.forEach(button => {
+    button.addEventListener('click', () => {
+      filterButtons.forEach(item => item.classList.remove('active'));
+      button.classList.add('active');
+      const label = button.textContent.trim();
+      cards.forEach(card => {
+        card.classList.toggle('hidden-project', label !== 'All Works (4)' && card.dataset.category !== label);
+      });
+    });
+  });
+
+  const sectionLinks = document.querySelectorAll('.nav-links a');
+  const navObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        sectionLinks.forEach(link => {
+          link.classList.toggle('nav-link-active', link.getAttribute('href') === '#' + entry.target.id);
+        });
+      }
+    });
+  }, {rootMargin: '-35% 0px -55% 0px'});
+  document.querySelectorAll('main section[id]').forEach(section => navObserver.observe(section));
+})();
+
 (function(){
   const AI_AGENT_ENDPOINT = "https://jvascgraqa7iliayinghcf64x40pypwr.lambda-url.eu-north-1.on.aws/";
 
