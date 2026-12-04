@@ -281,7 +281,7 @@
     }
   }
 
-  /* ---------- SECTION STYLING (MATCHING IMAGE 2) ---------- */
+  /* ---------- SECTION STYLING ---------- */
   section { padding: 120px 0; position: relative; }
 
   .section-header-center {
@@ -411,6 +411,40 @@
     background: rgba(255,255,255,0.05);
     padding: 4px 12px;
     border-radius: 6px;
+  }
+
+  /* "In progress" treatment for the Computer Assistant card */
+  .project-card.in-progress {
+    border-color: rgba(255, 94, 30, 0.35);
+  }
+  .progress-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    align-self: flex-start;
+    margin-bottom: 14px;
+    padding: 4px 12px;
+    border-radius: var(--radius-pill);
+    background: var(--primary-dim);
+    border: 1px solid rgba(255, 94, 30, 0.5);
+    color: var(--primary);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .progress-badge .pulse {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--primary);
+    box-shadow: 0 0 8px var(--primary);
+    animation: pulse 1.6s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.35; transform: scale(0.7); }
   }
 
   @media (max-width: 860px) {
@@ -800,7 +834,7 @@
       <span>● Spring Boot</span>
       <span>● FastAPI &amp; Python</span>
       <span>● Neo4j Graphs</span>
-      <span>● Multi-Agent Systems</span>
+      <span>● RAG &amp; Multi-Agent Systems</span>
     </div>
   </div>
 
@@ -823,11 +857,11 @@
 
     <div class="hero-right">
       <p class="hero-desc">
-        I’m a <strong>Backend &amp; AI Engineer</strong> crafting resilient microservices, intelligent multi-agent pipelines, and knowledge graph systems that turn complex data into clean, real-world utility.
+        I’m a <strong>Backend &amp; AI Engineer</strong> crafting resilient microservices, RAG pipelines, intelligent multi-agent systems, and knowledge graphs that turn complex data into clean, real-world utility.
       </p>
       <div class="recruiter-stats" aria-label="Profile highlights">
         <div class="recruiter-stat"><strong>8.87</strong><span>CGPA</span></div>
-        <div class="recruiter-stat"><strong>4+</strong><span>Projects</span></div>
+        <div class="recruiter-stat"><strong>5</strong><span>Projects</span></div>
         <div class="recruiter-stat"><strong>2</strong><span>Certifications</span></div>
       </div>
       <div class="hero-cta-group">
@@ -842,7 +876,7 @@
 
 <main>
 
-  <!-- SELECTED PROJECTS SHOWCASE (Matching Image 2) -->
+  <!-- SELECTED PROJECTS SHOWCASE -->
   <section id="projects">
     <div class="wrap">
       <div class="section-header-center">
@@ -853,22 +887,38 @@
           Selected Works &amp; <br><span class="serif highlight">Featured Projects</span>
         </h2>
         <p class="section-subtitle">
-          A curated collection of microservices, multi-agent AI pipelines, and computer vision systems engineered for speed and scalability.
+          A curated collection of microservices, RAG pipelines, multi-agent AI systems, and computer vision projects engineered for speed and scalability.
         </p>
       </div>
 
-      <!-- Filter Row from Image 2 -->
+      <!-- Filter Row (data-filter drives the logic, so labels/counts can change freely) -->
       <div class="filter-row">
-        <button class="filter-pill active">All Works (4)</button>
-        <button class="filter-pill">AI &amp; Multi-Agent</button>
-        <button class="filter-pill">Backend &amp; Cloud</button>
-        <button class="filter-pill">Knowledge Graphs</button>
+        <button class="filter-pill active" data-filter="all">All Works (5)</button>
+        <button class="filter-pill" data-filter="AI &amp; Multi-Agent">AI &amp; Multi-Agent</button>
+        <button class="filter-pill" data-filter="Backend &amp; Cloud">Backend &amp; Cloud</button>
+        <button class="filter-pill" data-filter="Knowledge Graphs">Knowledge Graphs</button>
       </div>
 
       <div class="projects-grid">
-        <!-- Project 1 -->
+
+        <!-- Project 1 / Computer Assistant (NEW - IN PROGRESS) -->
+        <div class="project-card in-progress reveal" style="grid-column: 1 / -1;" data-category="AI &amp; Multi-Agent">
+          <div class="project-num">PROJECT / 01 · NEW</div>
+          <span class="progress-badge"><span class="pulse"></span> In Progress</span>
+          <h3 class="project-title">Computer Assistant</h3>
+          <ul class="project-desc">
+            <li>Currently building an AI-powered Computer Assistant, my newest project and a natural next step from my multi-agent and RAG work.</li>
+            <li>Still under active development, with more details and a write-up coming soon. Follow my GitHub for updates.</li>
+          </ul>
+          <div class="project-tags">
+            <span class="project-tag">AI Assistant</span>
+            <span class="project-tag">Work in Progress</span>
+          </div>
+        </div>
+
+        <!-- Project 2 -->
         <div class="project-card reveal" data-category="AI &amp; Multi-Agent">
-          <div class="project-num">PROJECT / 01</div>
+          <div class="project-num">PROJECT / 02</div>
           <h3 class="project-title">AI Customer Support Multi-Agent System</h3>
           <ul class="project-desc">
             <li>Orchestrated an agentic system featuring triage routing across specialized Order, Refund, and FAQ workers using the OpenAI Agents SDK.</li>
@@ -884,9 +934,9 @@
           </div>
         </div>
 
-        <!-- Project 2 -->
+        <!-- Project 3 -->
         <div class="project-card reveal" data-category="Backend &amp; Cloud">
-          <div class="project-num">PROJECT / 02</div>
+          <div class="project-num">PROJECT / 03</div>
           <h3 class="project-title">Smart Attendance System with Face Recognition</h3>
           <ul class="project-desc">
             <li>Constructed an Android app in Kotlin following strict MVVM principles with authenticated portals for 100+ students and faculty.</li>
@@ -902,9 +952,9 @@
           </div>
         </div>
 
-        <!-- Project 3 / Internship Project -->
+        <!-- Project 4 / Internship Project -->
         <div class="project-card reveal" style="grid-column: 1 / -1;" data-category="Knowledge Graphs">
-          <div class="project-num">PROJECT / 03 · TCS RESEARCH</div>
+          <div class="project-num">PROJECT / 04 · TCS RESEARCH</div>
           <h3 class="project-title">2D CAD to 3D Point Cloud Graph Pipeline</h3>
           <ul class="project-desc">
             <li>Pioneered a computer vision engine converting 2D top-view engineering schematics into dense 3D point cloud coordinate geometries.</li>
@@ -920,9 +970,9 @@
           </div>
         </div>
 
-        <!-- Project 4 / RAG Pipeline (NEW) -->
+        <!-- Project 5 / RAG Pipeline -->
         <div class="project-card reveal" style="grid-column: 1 / -1;" data-category="AI &amp; Multi-Agent">
-          <div class="project-num">PROJECT / 04</div>
+          <div class="project-num">PROJECT / 05</div>
           <h3 class="project-title">RAG Pipeline for PDF Question Answering</h3>
           <ul class="project-desc">
             <li>Built an end-to-end Retrieval-Augmented Generation pipeline that loads PDFs, splits them into overlapping 1000-character chunks, and embeds them with Sentence-Transformers (all-MiniLM-L6-v2).</li>
@@ -1024,12 +1074,13 @@
           <div class="skill-chips">
             <span class="skill-chip">OpenAI Agents SDK</span>
             <span class="skill-chip">Knowledge Graphs</span>
-            <span class="skill-chip">RAG</span>
+            <span class="skill-chip">RAG Pipelines</span>
             <span class="skill-chip">MCP</span>
             <span class="skill-chip">LangChain</span>
             <span class="skill-chip">LLM APIs</span>
             <span class="skill-chip">Embeddings</span>
             <span class="skill-chip">Semantic Search</span>
+            <span class="skill-chip">Sentence-Transformers</span>
           </div>
         </div>
         <div class="skill-group">
@@ -1038,16 +1089,16 @@
             <span class="skill-chip">Neo4j</span>
             <span class="skill-chip">MongoDB</span>
             <span class="skill-chip">MS SQL Server</span>
+            <span class="skill-chip">ChromaDB</span>
             <span class="skill-chip">Git / GitHub</span>
             <span class="skill-chip">Postman</span>
-            <span class="skill-chip">ChromaDB</span>
             <span class="skill-chip">Docker</span>
             <span class="skill-chip">AWS</span>
           </div>
         </div>
       </div>
 
-      <!-- Certifications from Image 2 aesthetic -->
+      <!-- Certifications -->
       <div class="certs-grid" id="certifications">
         <div class="cert-box">
           <div class="cert-icon">N4</div>
@@ -1111,7 +1162,9 @@
   <div id="ai-agent-messages"></div>
   <div class="ai-suggestions" id="ai-agent-suggestions">
     <button class="ai-chip" data-q="Tell me about yourself">About him</button>
+    <button class="ai-chip" data-q="What are you building right now?">Current project</button>
     <button class="ai-chip" data-q="What did you build at TCS?">TCS Internship</button>
+    <button class="ai-chip" data-q="Walk me through your RAG pipeline project">RAG Pipeline</button>
     <button class="ai-chip" data-q="Walk me through your AI Customer Support project">Multi-Agent AI</button>
     <button class="ai-chip" data-q="What are your skills?">Tech Stack</button>
   </div>
@@ -1207,15 +1260,16 @@
   }, {threshold: 0.12});
   document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
 
+  // Project filters - driven by data-filter / data-category, so no hard-coded labels.
   const filterButtons = document.querySelectorAll('.filter-pill');
   const cards = document.querySelectorAll('.project-card');
   filterButtons.forEach(button => {
     button.addEventListener('click', () => {
       filterButtons.forEach(item => item.classList.remove('active'));
       button.classList.add('active');
-      const label = button.textContent.trim();
+      const filter = button.dataset.filter;
       cards.forEach(card => {
-        card.classList.toggle('hidden-project', label !== 'All Works (4)' && card.dataset.category !== label);
+        card.classList.toggle('hidden-project', filter !== 'all' && card.dataset.category !== filter);
       });
     });
   });
@@ -1246,6 +1300,7 @@
 
   let history = [];
   let opened = false;
+  let sending = false;
 
   function addMessage(role, text){
     const div = document.createElement('div');
@@ -1268,7 +1323,7 @@
     opened = !opened;
     panel.classList.toggle('open', opened);
     if(opened && messagesEl.children.length === 0){
-      addMessage('bot', "Hi! I'm Theja's AI assistant 👋 Ask me about his backend engineering experience, AI systems, or graph database work.");
+      addMessage('bot', "Hi! I'm Theja's AI assistant 👋 Ask me about his backend engineering experience, RAG and multi-agent systems, graph database work, or what he's building right now.");
     }
   }
 
@@ -1282,7 +1337,13 @@
 
   async function sendMessage(){
     const text = input.value.trim();
-    if(!text) return;
+    if(!text || sending) return;
+    sending = true;
+
+    // Snapshot the previous turns BEFORE adding the new message, so the backend
+    // doesn't receive the current question twice (once in history, once as "message").
+    const priorHistory = history.slice(-8);
+
     addMessage('user', text);
     history.push({role:'user', content:text});
     input.value = '';
@@ -1295,7 +1356,7 @@
       const res = await fetch(AI_AGENT_ENDPOINT, {
         method:'POST',
         headers:{'Content-Type':'application/json'},
-        body: JSON.stringify({ message:text, history: history.slice(-8) })
+        body: JSON.stringify({ message:text, history: priorHistory })
       });
       const data = await res.json();
       typingEl.remove();
@@ -1307,6 +1368,7 @@
       addMessage('bot', "I couldn't reach the agent endpoint right now. Please feel free to email Theja directly!");
     }finally{
       sendBtn.disabled = false;
+      sending = false;
     }
   }
 
