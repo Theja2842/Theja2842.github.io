@@ -396,6 +396,19 @@
     left: 0;
     color: var(--primary);
   }
+  .project-link {
+    align-self: flex-start;
+    margin: 0 0 20px;
+    color: var(--primary);
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+  .project-link:hover {
+    color: var(--primary-hover);
+    text-decoration: underline;
+  }
   .project-tags {
     display: flex;
     flex-wrap: wrap;
@@ -910,6 +923,7 @@
             <li>Currently building an AI-powered Computer Assistant, my newest project and a natural next step from my multi-agent and RAG work.</li>
             <li>Still under active development, with more details and a write-up coming soon. Follow my GitHub for updates.</li>
           </ul>
+            <a class="project-link" href="https://github.com/GANDHAPUDITHEJA/Computer_Self_Assistant_Kira" target="_blank" rel="noopener noreferrer" aria-label="View the AI Customer Support Multi-Agent System project">View project ↗</a>
           <div class="project-tags">
             <span class="project-tag">AI Assistant</span>
             <span class="project-tag">Work in Progress</span>
@@ -921,10 +935,11 @@
           <div class="project-num">PROJECT / 02</div>
           <h3 class="project-title">AI Customer Support Multi-Agent System</h3>
           <ul class="project-desc">
-            <li>Orchestrated an agentic system featuring triage routing across specialized Order, Refund, and FAQ workers using the OpenAI Agents SDK.</li>
-            <li>Implemented custom guardrails to filter malicious input and wired Tavily API for real-time web-grounded resolution.</li>
-            <li>Served via a modular Flask REST backend with a reactive real-time monitoring dashboard.</li>
+            <li>Built a multi-agent system with a triage agent routing requests to specialized Order, Refund, and FAQ agents using the OpenAI Agents SDK.</li>
+            <li>Added custom input guardrails to filter malicious input and Tavily API web search for grounded answers.</li>
+            <li>Served the system through a Flask REST backend with a React monitoring dashboard.</li>
           </ul>
+          <a class="project-link" href="https://github.com/GANDHAPUDITHEJA/AI-Customer-Support-Multi-Agent-System" target="_blank" rel="noopener noreferrer" aria-label="View the AI Customer Support Multi-Agent System project">View project ↗</a>
           <div class="project-tags">
             <span class="project-tag">Python</span>
             <span class="project-tag">OpenAI Agents SDK</span>
@@ -939,14 +954,17 @@
           <div class="project-num">PROJECT / 03</div>
           <h3 class="project-title">Smart Attendance System with Face Recognition</h3>
           <ul class="project-desc">
-            <li>Constructed an Android app in Kotlin following strict MVVM principles with authenticated portals for 100+ students and faculty.</li>
-            <li>Integrated a low-latency FastAPI inference pipeline for live face recognition, eliminating 80% of roll-call overhead.</li>
-            <li>Built a decoupled Spring Boot service backing concurrent attendance commits to MongoDB clusters.</li>
+            <li>Developed a Kotlin Android app using MVVM, with authenticated portals for 100+ students and faculty.</li>
+            <li>Integrated a FastAPI face-recognition service for live attendance, reducing roll-call effort by about 80%.</li>
+            <li>Used a separate Spring Boot service to store attendance records in MongoDB.</li>
           </ul>
+          <a class="project-link" href="https://github.com/GANDHAPUDITHEJA/College_Attendance_App" target="_blank" rel="noopener noreferrer" aria-label="View the Smart Attendance System with Face Recognition project">View project ↗</a>
           <div class="project-tags">
             <span class="project-tag">FastAPI</span>
             <span class="project-tag">Spring Boot</span>
             <span class="project-tag">Kotlin</span>
+            <span class="project-tag">Android Studio</span>
+            <span class="project-tag">MVVM</span>
             <span class="project-tag">MongoDB</span>
             <span class="project-tag">OpenCV / Face Rec</span>
           </div>
@@ -961,6 +979,7 @@
             <li>Modeled spatial relationships between 3D nodes inside Neo4j AuraDB, unlocking real-time topological queries and structural path analysis using Cypher.</li>
             <li>Explored Model Context Protocol (MCP) and Retrieval-Augmented Generation (RAG) paradigms over structural graph data.</li>
           </ul>
+            <a class="project-link" href="https://github.com/GANDHAPUDITHEJA/3D-DEPO" target="_blank" rel="noopener noreferrer" aria-label="View the RAG Pipeline for PDF Question Answering project">View project ↗</a>
           <div class="project-tags">
             <span class="project-tag">Neo4j AuraDB</span>
             <span class="project-tag">Computer Vision</span>
@@ -975,10 +994,11 @@
           <div class="project-num">PROJECT / 05</div>
           <h3 class="project-title">RAG Pipeline for PDF Question Answering</h3>
           <ul class="project-desc">
-            <li>Built an end-to-end Retrieval-Augmented Generation pipeline that loads PDFs, splits them into overlapping 1000-character chunks, and embeds them with Sentence-Transformers (all-MiniLM-L6-v2).</li>
-            <li>Stored vectors in a persistent ChromaDB collection with top-k semantic retrieval, similarity scoring, and a configurable score threshold.</li>
-            <li>Integrated a Groq-hosted LLM through LangChain that answers strictly from retrieved context and says it doesn't know when the answer isn't in the documents.</li>
+            <li>Built an end-to-end RAG pipeline that loads PDFs, splits them into overlapping 1000-character chunks, and creates embeddings with Sentence-Transformers (all-MiniLM-L6-v2).</li>
+            <li>Stored vectors in a persistent ChromaDB collection with top-k retrieval and a configurable score threshold.</li>
+            <li>Used a Groq LLM through LangChain to answer from retrieved context and say when it doesn't know.</li>
           </ul>
+          <a class="project-link" href="https://github.com/GANDHAPUDITHEJA/RAG_PIPELINE" target="_blank" rel="noopener noreferrer" aria-label="View the RAG Pipeline for PDF Question Answering project">View project ↗</a>
           <div class="project-tags">
             <span class="project-tag">Python</span>
             <span class="project-tag">LangChain</span>
